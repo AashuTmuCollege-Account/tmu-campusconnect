@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMU CampusConnect — Teerthanker Mahaveer University AI Portal (Live Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #FFB106;
+      --amber-dark: #D98600;
+      --red: #C0392B;
+      --cream: #F5F2EB;
+      --card: #FFFFFF;
+      --text: #2D1A00;
+      --muted: #6E5222;
+      --border: rgba(217, 134, 0, 0.22);
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Top University Header */
+    .topbar {
+      background: linear-gradient(135deg, #2D1A00 0%, #4A2C00 100%);
+      color: #fff;
+      font-size: 12px;
+      padding: 8px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar a { color: #FFB106; text-decoration: none; font-weight: 600; }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand img { width: 46px; height: 46px; object-fit: contain; }
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      color: #2D1A00;
+      box-shadow: 0 4px 14px rgba(255, 177, 6, 0.35);
+    }
+    .btn-dark {
+      background: #111827;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(17, 24, 39, 0.25);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    /* Main Hero Grid */
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(255, 177, 6, 0.16);
+      border: 1px solid rgba(217, 134, 0, 0.35);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #7A4500;
+      margin-bottom: 16px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+    }
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: #231400;
+    }
+    h1 span { color: var(--red); }
+    .hero-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    /* Quick Portal Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 560px) {
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+    .mini-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 16px rgba(45, 26, 0, 0.04);
+    }
+    .mini-card h3 { font-size: 14px; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+    .mini-card p { font-size: 12.5px; color: var(--muted); }
+    .mini-card code {
+      background: #F5F2EB; padding: 2px 6px; border-radius: 5px; font-size: 11.5px; font-weight: 600;
+    }
+
+    /* Live Widget Frame Preview */
+    .phone-frame {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      height: 580px;
+      box-shadow: 0 22px 55px rgba(45, 26, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* Full Local Setup Banner */
+    .local-box {
+      margin-top: 44px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 24px rgba(45, 26, 0, 0.05);
+    }
+    .local-box h2 { font-size: 19px; margin-bottom: 6px; }
+    .local-box p { font-size: 13.5px; color: var(--muted); max-width: 680px; }
+    .code-inline {
+      display: inline-block;
+      margin-top: 8px;
+      background: #1E1B18;
+      color: #FFB106;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 12.5px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(255,255,255,0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>🎓 Teerthanker Mahaveer University (TMU), Moradabad · CCSIT Capstone Showcase</span>
+    <span>Static Cloud Demo (No Heavy Setup Required) · <a href="https://github.com/AashuTmuCollege-Account/tmu-campusconnect" target="_blank">View GitHub Repo →</a></span>
+  </div>
+
+  <header class="navbar">
+    <a href="./" class="brand">
+      <img src="./assets/tmu-logo.png" alt="TMU Crest" />
+      <div>
+        <div class="brand-title">TMU CampusConnect</div>
+        <div class="brand-sub">AI Campus Assistant &amp; Control Panel (Live Dummy Preview)</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a href="./widget/" class="btn btn-amber">💬 Chat Widget Page</a>
+      <a href="./panel/" class="btn btn-dark">🔐 Admin Control Panel</a>
+      <a href="https://github.com/AashuTmuCollege-Account/tmu-campusconnect" target="_blank" class="btn btn-outline">📦 Full Project on GitHub</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="pill-badge">
+          <span class="live-dot"></span>
+          Instant Browser Demo · TMU Knowledge + Google HTML Reply
+        </div>
+        <h1>Experience <span>TMU CampusConnect</span> Anywhere, Without a GPU Server.</h1>
+        <p class="hero-desc">
+          This lightweight interactive replica mirrors the real FastAPI + ChromaDB + LLaMA 3.2 system directly in your browser. Explore all <strong>13 official TMU knowledge sources</strong>, live Google-assisted fallback replies, and the full <strong>UniBot Admin Control Panel</strong> with persistent browser storage.
+        </p>
+
+        <div class="cta-row">
+          <a href="./widget/" class="btn btn-amber">💬 Open Fullscreen Chatbot</a>
+          <a href="./panel/" class="btn btn-dark">🔐 Open Admin Panel</a>
+          <a href="https://www.google.com/search?q=Teerthanker+Mahaveer+University+Moradabad" target="_blank" class="btn btn-outline">🔍 Google TMU</a>
+        </div>
+
+        <div class="cards-grid">
+          <div class="mini-card">
+            <h3>📚 Real TMU RAG Knowledge</h3>
+            <p>Pre-loaded with all 13 university documents (115 indexed chunks) covering admissions, BCA/B.Tech/MBBS fees, hostels, scholarships &amp; placements.</p>
+          </div>
+          <div class="mini-card">
+            <h3>🔍 Google-Assisted HTML Replies</h3>
+            <p>Off-topic or general queries trigger live web summaries plus direct clickable <code>🔍 google.com</code> search pills — or connect an optional Gemini API key in Settings.</p>
+          </div>
+          <div class="mini-card">
+            <h3>🔐 Identical Admin Panel</h3>
+            <p>Sign in with <code>admin</code> / <code>admin123</code> to inspect real query logs, upload new text knowledge, manage users, and test the Hindi/English word filter.</p>
+          </div>
+          <div class="mini-card">
+            <h3>📱 Mobile &amp; Embed Ready</h3>
+            <p>Includes the floating graduation-cap launcher on the bottom-right corner and long-press avatar shortcut (hold TMU logo for 1s to jump to Admin).</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone-frame">
+          <iframe src="./widget/" title="TMU CampusConnect Live Chat Widget"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <section class="local-box">
+      <div>
+        <h2>💻 Want to Run the Real Full-Power Local AI Stack on Your PC?</h2>
+        <p>
+          All original backend files (Python 3.12, FastAPI, ChromaDB, Meta LLaMA 3.2 3B via Ollama, ngrok tunnel, and the 1-Click Windows GUI Installer) remain intact in the repository. Clone or download the ZIP from GitHub and run the automated installer on any Windows machine:
+        </p>
+        <div class="code-inline">git clone https://github.com/AashuTmuCollege-Account/tmu-campusconnect.git &amp;&amp; ONE_CLICK_INSTALLER.bat</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://github.com/AashuTmuCollege-Account/tmu-campusconnect/archive/refs/heads/main.zip" class="btn btn-amber">⬇️ Download Project ZIP</a>
+        <a href="https://github.com/AashuTmuCollege-Account/tmu-campusconnect" target="_blank" class="btn btn-outline">📄 View README</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    TMU CampusConnect · Engineered by <strong>Aashutosh Singh Rawat</strong> (BCA, Enrollment: <code>TCA2468008</code>) · Teerthanker Mahaveer University, Moradabad
+  </footer>
+
+  <!-- Live Floating Graduation-Cap Widget Demo -->
+  <script src="./widget/embed.js"></script>
+</body>
+</html>

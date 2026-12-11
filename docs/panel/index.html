@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Chatbot – Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Mobile sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🎓</div>
+      <div class="brand-text">
+        <span class="brand-name">UniBot</span>
+        <span class="brand-sub">Control Panel</span>
+      </div>
+      <button class="sidebar-close-btn" id="sidebar-close-btn">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" id="nav-dashboard" data-page="dashboard">
+        <span class="nav-icon">📊</span><span class="nav-label">Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-knowledge" data-page="knowledge">
+        <span class="nav-icon">📚</span><span class="nav-label">Knowledge Base</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-users" data-page="users">
+        <span class="nav-icon">👥</span><span class="nav-label">Users</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-logs" data-page="logs">
+        <span class="nav-icon">💬</span><span class="nav-label">Chat Logs</span>
+      </a>
+      <a href="#" class="nav-item" id="nav-settings" data-page="settings">
+        <span class="nav-icon">⚙️</span><span class="nav-label">Settings</span>
+      </a>
+      <a href="../widget/" class="nav-item" style="margin-top:8px;border:1px dashed var(--border);">
+        <span class="nav-icon">🤖</span><span class="nav-label">Open Chat Widget</span>
+      </a>
+      <a href="../" class="nav-item">
+        <span class="nav-icon">🌐</span><span class="nav-label">Demo Showcase</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" id="user-avatar-sidebar">A</div>
+        <div class="user-details" style="flex:1;min-width:0;">
+          <span class="user-name" id="user-name-sidebar">Loading...</span>
+          <span class="user-role" id="user-role-sidebar">–</span>
+        </div>
+        <button class="logout-btn-inline" id="logout-btn" title="Logout">↩</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="hamburger-btn" id="hamburger-btn">☰</button>
+        <h1 class="page-title" id="page-title">Dashboard</h1>
+      </div>
+      <div class="top-bar-right" style="display:flex;align-items:center;gap:8px;">
+        <a href="../widget/" class="btn btn-secondary btn-sm" style="text-decoration:none;font-size:12px;">💬 Open Chat</a>
+        <div class="status-badge online" id="server-status">● Server Online (Static Demo)</div>
+      </div>
+    </header>
+
+    <!-- ── LOGIN PAGE ── -->
+    <section class="page active" id="page-login">
+      <div class="login-wrapper">
+        <div class="login-card glass-card">
+          <div class="login-logo">🎓</div>
+          <h2 class="login-title">University Chatbot</h2>
+          <p class="login-sub">Sign in to the Control Panel</p>
+          <form id="login-form">
+            <div class="form-group">
+              <label>Username</label>
+              <input type="text" id="login-username" placeholder="Enter username" value="admin" required />
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <input type="password" id="login-password" placeholder="Enter password" value="admin123" required />
+            </div>
+            <div class="form-error" id="login-error"></div>
+            <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          </form>
+          <p style="margin-top:14px;font-size:12px;color:var(--text-muted);">
+            Demo Login: <code>admin</code> / <code>admin123</code> · <a href="../widget/" style="color:var(--accent);text-decoration:none;">Open Chatbot →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── DASHBOARD PAGE ── -->
+    <section class="page" id="page-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card glass-card">
+          <div class="stat-icon">💬</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-total-chats">–</span>
+            <span class="stat-label">Total Questions Asked</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-knowledge">–</span>
+            <span class="stat-label">Knowledge Sources</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-answered">–</span>
+            <span class="stat-label">Answered Successfully</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">🚫</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-rejected">–</span>
+            <span class="stat-label">Off-Topic Rejections</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h2>Recent Conversations</h2>
+          <span style="display:flex;align-items:center;gap:5px;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#10b981;animation:pulse 2s infinite;display:inline-block;"></span>
+            <span id="dashboard-last-updated" style="font-size:11px;color:var(--text-muted);">Loading...</span>
+          </span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="loadDashboard()" title="Refresh now" style="font-size:12px;">🔄 Refresh</button>
+          <button class="btn btn-danger btn-sm" id="btn-clear-logs" title="Delete all conversation logs">
+            🗑️ Clear All
+          </button>
+        </div>
+      </div>
+      <div class="glass-card table-card">
+        <table class="data-table">
+          <thead>
+            <tr><th>Question</th><th>Answer Preview</th><th>Sources</th><th>Time</th><th></th></tr>
+          </thead>
+          <tbody id="recent-logs-body">
+            <tr><td colspan="5" class="empty-state">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── KNOWLEDGE BASE PAGE ── -->
+    <section class="page" id="page-knowledge">
+      <div class="section-header">
+        <h2>Knowledge Base</h2>
+        <button class="btn btn-primary" id="btn-open-upload">+ Add Knowledge</button>
+      </div>
+
+      <!-- Upload Modal -->
+      <div class="modal-overlay" id="upload-modal">
+        <div class="modal glass-card">
+          <div class="modal-header">
+            <h3>Add University Knowledge</h3>
+            <button class="modal-close" id="close-upload-modal">✕</button>
+          </div>
+          <div class="tab-group">
+            <button class="tab active" data-tab="text-tab">📝 Paste Text</button>
+            <button class="tab" data-tab="file-tab">📄 Upload File</button>
+          </div>
+
+          <!-- Text Tab -->
+          <div id="text-tab" class="tab-content active">
+            <form id="upload-text-form">
+              <div class="form-group">
+                <label>Knowledge Name *</label>
+                <input type="text" id="text-name" placeholder="e.g. Admission Requirements 2026" required />
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <input type="text" id="text-desc" placeholder="Optional short description" />
+              </div>
+              <div class="form-group">
+                <label>Content *</label>
+                <textarea id="text-content" rows="8" placeholder="Paste university information here..." required></textarea>
+              </div>
+              <div class="form-error" id="text-error"></div>
+              <button type="submit" class="btn btn-primary btn-full">Upload Text</button>
+            </form>
+          </div>
+
+          <!-- File Tab -->
+          <div id="file-tab" class="tab-content">
+            <form id="upload-file-form">
+              <div class="form-group">
+                <label>Knowledge Name *</label>
+                <input type="text" id="file-name" placeholder="e.g. Student Handbook 2026" required />
+              </div>
+              <div class="form-group">
+                <label>Description</label>
+                <input type="text" id="file-desc" placeholder="Optional short description" />
+              </div>
+              <div class="form-group">
+                <label>File (.txt supported in browser demo) *</label>
+                <div class="file-drop-zone" id="file-drop-zone">
+                  <span>📂 Click to select or drag &amp; drop (.txt)</span>
+                  <input type="file" id="file-input" accept=".txt,.md,.csv" />
+                </div>
+                <span id="file-selected" class="file-selected-name"></span>
+              </div>
+              <div class="form-error" id="file-error"></div>
+              <button type="submit" class="btn btn-primary btn-full">Upload File</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Knowledge List -->
+      <div class="glass-card table-card">
+        <table class="data-table">
+          <thead>
+            <tr><th>Name</th><th>Type</th><th>Chunks</th><th>Uploaded</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="knowledge-body">
+            <tr><td colspan="5" class="empty-state">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── USERS PAGE (Admin Only) ── -->
+    <section class="page" id="page-users">
+      <div class="section-header">
+        <h2>User Management</h2>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="admin-count-badge" style="font-size:12px;color:var(--text-muted);background:rgba(255,255,255,0.06);padding:4px 10px;border-radius:10px;">0/5 Admins</span>
+          <button class="btn btn-primary" id="btn-open-add-user">+ Add User</button>
+        </div>
+      </div>
+
+      <!-- Add User Modal -->
+      <div class="modal-overlay" id="add-user-modal">
+        <div class="modal glass-card">
+          <div class="modal-header">
+            <h3>Create New User</h3>
+            <button class="modal-close" id="close-user-modal">✕</button>
+          </div>
+          <form id="add-user-form">
+            <div class="form-group">
+              <label>Username *</label>
+              <input type="text" id="new-username" required placeholder="e.g. john_doe" />
+            </div>
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="new-fullname" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="new-email" placeholder="john@tmu.ac.in" />
+            </div>
+            <div class="form-group">
+              <label>Password *</label>
+              <input type="password" id="new-password" required placeholder="Strong password" />
+            </div>
+            <div class="form-group">
+              <label>Role *</label>
+              <select id="new-role">
+                <option value="user">🎓 Student / User</option>
+                <option value="teacher">📚 Teacher (Knowledge &amp; Logs access)</option>
+                <option value="admin">🛡️ Admin (Full access, max 5)</option>
+              </select>
+              <small style="color:var(--text-muted);font-size:11px;margin-top:4px;display:block;">Admin: Max 5 accounts. Teacher: Unlimited. Teachers see Knowledge, Logs &amp; Settings (password only).</small>
+            </div>
+            <div class="form-error" id="user-error"></div>
+            <button type="submit" class="btn btn-primary btn-full">Create User</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="glass-card table-card">
+        <table class="data-table">
+          <thead>
+            <tr><th>Username</th><th>Full Name</th><th>Role</th><th>Password <span style="font-size:10px;color:var(--text-muted);">(admin visible)</span></th><th>Status</th><th>Created</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="users-body">
+            <tr><td colspan="7" class="empty-state">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── CHAT LOGS PAGE ── -->
+    <section class="page" id="page-logs">
+      <div class="section-header">
+        <h2>Conversation Logs</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span id="logs-session-count" style="font-size:12px;color:var(--text-muted);background:rgba(255,255,255,0.06);padding:4px 10px;border-radius:10px;"></span>
+          <button class="btn btn-sm btn-secondary" id="btn-toggle-logs-view" title="Toggle between session and flat view">📋 Flat View</button>
+        </div>
+      </div>
+      <div id="logs-sessions-container"></div>
+      <div id="logs-flat-container" style="display:none;">
+        <div class="glass-card table-card">
+          <table class="data-table">
+            <thead>
+              <tr><th>Question</th><th>Answer</th><th>Sources Used</th><th>Status</th><th>Time</th><th></th></tr>
+            </thead>
+            <tbody id="logs-body">
+              <tr><td colspan="6" class="empty-state">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session Detail Modal -->
+    <div class="modal-overlay" id="session-detail-modal" style="align-items:flex-start;padding:20px;">
+      <div class="modal glass-card" style="max-width:680px;width:100%;max-height:85vh;overflow-y:auto;">
+        <div class="modal-header" style="position:sticky;top:0;background:var(--bg2);z-index:2;padding-bottom:12px;border-bottom:1px solid var(--border);">
+          <div>
+            <h3 id="session-modal-title">Session</h3>
+            <p id="session-modal-meta" style="font-size:12px;color:var(--text-muted);margin:4px 0 0;"></p>
+          </div>
+          <button class="modal-close" id="close-session-modal">✕</button>
+        </div>
+        <div id="session-chat-history" style="padding:16px 0;"></div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS PAGE ── -->
+    <section class="page" id="page-settings">
+      <div class="section-header"><h2>System Settings</h2></div>
+      <div class="settings-grid">
+        <div class="glass-card settings-card admin-only-card">
+          <h3>Bot System Prompt</h3>
+          <p class="settings-hint">This instruction guides the AI's personality and restrictions. Use <code>{university_name}</code> as a placeholder.</p>
+          <textarea id="setting-system-prompt" rows="7"></textarea>
+          <button class="btn btn-primary" id="save-system-prompt">Save Prompt</button>
+        </div>
+        <div class="glass-card settings-card admin-only-card">
+          <h3>General Configuration</h3>
+          <div class="form-group">
+            <label>University Name</label>
+            <input type="text" id="setting-uni-name" placeholder="Teerthanker Mahaveer University" />
+          </div>
+          <div class="form-group">
+            <label>Max Context Chunks (RAG)</label>
+            <input type="number" id="setting-max-chunks" min="1" max="20" placeholder="5" />
+          </div>
+          <div class="form-group">
+            <label>Google / Web Search Enabled</label>
+            <select id="setting-web-search">
+              <option value="false">Disabled</option>
+              <option value="true">Enabled</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Optional Google Gemini API Key (Live AI in HTML)</label>
+            <input type="password" id="setting-gemini-key" placeholder="Leave blank for zero-setup Google/TMU RAG" />
+            <small style="color:var(--text-muted);font-size:11px;margin-top:4px;display:block;">Stored only inside your browser localStorage. Leave empty to use built-in TMU Knowledge + Google HTML answers.</small>
+          </div>
+          <button class="btn btn-primary" id="save-general-settings">Save Settings</button>
+        </div>
+        <div class="glass-card settings-card">
+          <h3>🚫 Word &amp; Phrase Filter</h3>
+          <p class="settings-hint">Block explicit, abusive, or off-topic words in <strong>Hindi &amp; English</strong>. The bot will refuse to answer any message containing these words.</p>
+          <div id="filter-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;margin-bottom:10px;">
+            <input type="text" id="filter-new-word" placeholder="Add word or phrase..." style="flex:1;padding:9px 12px;background:rgba(0,0,0,0.3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:14px;font-family:inherit;outline:none;" />
+            <button class="btn btn-secondary" id="btn-add-filter-word">+ Add</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="save-word-filter">💾 Save Filter</button>
+            <button class="btn btn-secondary" id="load-default-filter">Load Defaults</button>
+          </div>
+          <div class="form-error" id="filter-error" style="margin-top:8px;"></div>
+        </div>
+        <div class="glass-card settings-card">
+          <h3>Change My Password &amp; Demo Controls</h3>
+          <div class="form-group">
+            <label>Current Password</label>
+            <input type="password" id="cur-pass" />
+          </div>
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="new-pass" />
+          </div>
+          <div class="form-error" id="pass-error"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="save-password">Update Password</button>
+            <button class="btn btn-danger" id="btn-reset-demo">🔄 Reset Demo Snapshot</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../shared/demo-data.js"></script>
+  <script src="../shared/demo-backend.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
